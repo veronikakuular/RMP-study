@@ -19,14 +19,28 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class MyHomePage extends StatelessWidget {
+class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key});
+
+  @override
+  State<MyHomePage> createState() => _MyHomePageState();
+}
+
+class _MyHomePageState extends State<MyHomePage> {
+  int _counter = 0;
+
+  void _incrementCounter() {
+    setState(() {
+      _counter++;
+    });
+    print('Button pressed! Counter: $_counter');
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Flutter Lab 1 - Basic Layout'),
+        title: const Text('Flutter Lab 1 - Interactive Layout'),
       ),
       body: Column(
         children: [
@@ -60,22 +74,54 @@ class MyHomePage extends StatelessWidget {
             ),
           ),
           
+          // Expanded с CircleAvatar
+          Expanded(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                CircleAvatar(
+                  radius: 40,
+                  backgroundColor: Colors.orange,
+                  child: Text(
+                    'A',
+                    style: TextStyle(
+                      fontSize: 24,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                CircleAvatar(
+                  radius: 60,
+                  backgroundImage: NetworkImage(
+                    'https://picsum.photos/200', // Случайное изображение
+                  ),
+                ),
+              ],
+            ),
+          ),
+          
           // Второй контейнер
           Container(
             width: double.infinity,
             height: 150,
             color: Colors.green,
-            child: const Center(
+            child: Center(
               child: Text(
-                'Нижний контейнер',
-                style: TextStyle(
+                'Счетчик: $_counter',
+                style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 18,
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ),
           ),
         ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _incrementCounter,
+        tooltip: 'Increment',
+        child: const Icon(Icons.add),
       ),
     );
   }
